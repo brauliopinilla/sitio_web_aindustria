@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AINDUSTRIA | Ingeniería & Diseño Técnico</title>
+    <!-- Carga de Tailwind CSS para diseño responsivo y utilidades -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes Plus Jakarta Sans, Inter y JetBrains Mono para estética industrial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Iconos Lucide para estética técnica y moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        engineering: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y fondo blanco puro obligado */
+        html, body {
+            background-color: #FFFFFF;
+            color: #0F172A;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Transición suave para el menú lateral */
+        #sidebar {
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            background-color: #FFFFFF;
+        }				
+	
+
+        /* Contenedor del menú lateral */
+		.sidebar {
+		  width: 72px;
+		  height: 100vh;
+		  background-color: #FFFFFF;
+		  padding: 20px 12px;
+		  overflow: hidden;
+		  /* Entrada suave al expandir el menú */
+		  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+		}
+
+		/* Expansión al pasar el mouse por el lateral */
+		.sidebar:hover {
+		  width: 250px;
+		  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.4);
+		}
+
+		.sidebar ul {
+		  list-style: none;
+		  display: flex;
+		  flex-direction: column;
+		  gap: 12px;
+		}
+
+		.sidebar a {
+		  display: flex;
+		  align-items: center;
+		  gap: 16px;
+		  padding: 12px 14px;
+		  color: #cbd5e1;
+		  text-decoration: none;
+		  border-radius: 10px;
+		  white-space: nowrap;
+		  /* Entrada suave del fondo y color */
+		  transition: background-color 0.3s ease, color 0.3s ease;
+		}
+		
+		/* Texto oculto que entra suavemente al abrir el menú */
+		.texto {
+		  opacity: 0;
+		  transform: translateX(-10px);
+		  transition: opacity 0.3s ease 0.08s, transform 0.3s ease 0.08s;
+		}
+		
+		.sidebar:hover .texto {
+		  opacity: 1;
+		  transform: translateX(0);
+		}
+
+		/* Movimiento continuo al pasar el mouse sobre cada opción */
+		.sidebar a:hover {
+		  background-color: #334155;
+		  color: #38bdf8;
+		  animation: pulsoLateral 1.2s ease-in-out infinite;
+		}
+
+        /* Animaciones de transición de vistas SPA */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+            animation: sectionEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Animación escalonada (stagger) para tarjetas y bloques internos */
+        .view-section.active .stagger-item {
+            opacity: 0;
+            animation: staggerFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .view-section.active .stagger-1 { animation-delay: 0.80s; }
+        .view-section.active .stagger-2 { animation-delay: 0.54s; }
+        .view-section.active .stagger-3 { animation-delay: 0.22s; }
+        .view-section.active .stagger-4 { animation-delay: 0.30s; }
+        .view-section.active .stagger-5 { animation-delay: 0.38s; }
+
+        @keyframes staggerFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Estilos del Sistema de Carruseles Animados */
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        .carousel-slide .slide-caption {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.6s ease 0.2s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+
+        .carousel-slide.active .slide-caption {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barra de progreso del carrusel */
+        .carousel-progress-bar {
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Patrón de cuadrícula técnica sutil sobre fondo blanco */
+        .bg-tech-grid {
+            background-image: radial-gradient(#E2E8F0 1.1px, transparent 1.1px);
+            background-size: 22px 22px;
+        }
+
+        /* Personalización sutil de scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFFFFF;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }		
+		/* Accesibilidad */
+		@media (prefers-reduced-motion: reduce) {
+		  .sidebar,
+		  .sidebar a,
+		  .texto {
+			transition: none;
+			animation: none;
+		  }
+		}
+    </style>
+</head>
+<body class="bg-white text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Overlay oscuro para menú móvil -->
+    <div id="mobile-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
+
+    <!-- Barra Superior Móvil (Visible solo en pantallas < 1024px) -->
+    <header class="lg:hidden sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <span class="font-extrabold text-slate-900 tracking-tight text-base block leading-none">AINDUSTRIA</span>
+                <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-600">Ing. & Diseño</span>
+            </div>
+        </div>
+        <!-- <button onclick="toggleMobileSidebar()" aria-label="Abrir menú" class="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95 transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button> -->
+    </header>
+
+    <!-- Contenedor Principal Flex -->
+    <div class="flex min-h-screen bg-white">
+
+        <!-- MENÚ LATERAL DINÁMICO (SIDEBAR) -->
+        <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
+            
+            <!-- Cabecera del Sidebar -->
+            <div>
+                <div class="p-5 border-b border-slate-200/80 flex items-center justify-between">
+                    <div class="flex items-center gap-3 overflow-hidden">
+                        <!-- <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <i data-lucide="compass" class="w-5 h-5"></i>
+                        </div> -->
+                        <div class="brand-text transition-all duration-200">
+                            <!--<h1 class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">AINDUSTRIA</h1>-->
+							<a href="#"> <img src ="logo.jpeg" style="margin-top: 10px;width:228px;height:240px" onclick="navigateTo('inicio')"> </a>
+                            <!-- <p class="font-mono text-[10px] font-semibold text-sky-600 tracking-wider uppercase mt-1">Ing. & Diseño Puro</p> -->
+                        </div>
+                    </div>
+
+                    <!-- Botón colapsar en escritorio -->
+                    <!-- <button id="collapse-btn" onclick="toggleDesktopSidebar()" title="Contraer/Expandir menú" class="hidden lg:flex p-2 rounded-lg text-slate-400 hover:text-sky-600 hover:bg-sky-50 transition">
+                        <i id="collapse-icon" data-lucide="panel-left-close" class="w-5 h-5"></i>
+                    </button> -->
+
+                    <!-- Botón cerrar en móvil -->
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Etiqueta informativa: 0% Fabricación -->
+                <!-- <div class="px-4 pt-4 sidebar-badge">
+                    <div class="bg-white border border-sky-200 rounded-xl p-3 flex items-start gap-2.5 shadow-2xs">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+                        <p class="text-[11px] leading-snug text-slate-600">
+                            <strong class="text-slate-900 font-bold">100% Ingeniería y Diseño:</strong> Exclusivamente consultoría técnica.
+                        </p>
+                    </div>
+                </div> -->
+
+                <!-- Navegación Principal -->
+                <!-- <nav class="p-4 space-y-1.5" aria-label="Navegación principal">
+                    <button onclick="navigateTo('inicio')" data-route="inicio" class="nav-item active-nav w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-sky-50 text-sky-700 border border-sky-200">
+                        <i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i>
+                        <span class="nav-text">Inicio</span>
+                    </button>
+
+                    <button onclick="navigateTo('cad')" data-route="cad" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent transition-all duration-200">
+                        <i data-lucide="cpu" class="w-5 h-5 shrink-0"></i>
+                        <span class="nav-text text-left">Ingeniería CAD y Planos</span>
+                    </button>
+
+                    <button onclick="navigateTo('industrial')" data-route="industrial" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent transition-all duration-200">
+                        <i data-lucide="pen-tool" class="w-5 h-5 shrink-0"></i>
+                        <span class="nav-text text-left">Diseño Industrial</span>
+                    </button>
+
+                    <button onclick="navigateTo('cae')" data-route="cae" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent transition-all duration-200">
+                        <i data-lucide="activity" class="w-5 h-5 shrink-0"></i>
+                        <span class="nav-text text-left">Simulación y CAE</span>
+                    </button>
+
+                    <button onclick="navigateTo('contacto')" data-route="contacto" class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent transition-all duration-200">
+                        <i data-lucide="mail" class="w-5 h-5 shrink-0"></i>
+                        <span class="nav-text text-left">Contacto</span>
+                    </button>
+                </nav> -->
+				
+				
+				<aside class="sidebar">
+					<ul>
+					  <li>
+						<a href="#">
+						  <!-- <span class="icono">🏠</span> -->
+						  <i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i>
+						  <span class="texto">Inicio</span>
+						</a>
+					  </li>
+					  <li>
+						<a href="#">
+						  <span class="icono">📁</span>
+						  <span class="texto">Proyectos</span>
+						</a>
+					  </li>
+					  <li>
+						<a href="#">
+						  <span class="icono">📊</span>
+						  <span class="texto">Estadísticas</span>
+						</a>
+					  </li>
+					  <li>
+						<a href="#">
+						  <span class="icono">⚙️</span>
+						  <span class="texto">Ajustes</span>
+						</a>
+					  </li>
+					</ul>
+			  </aside>
+				
+				
+            </div>
+
+            <!-- Pie del Sidebar -->
+            <div class="p-4 border-t border-slate-200/80 sidebar-badge">
+                <div class="rounded-xl bg-white border border-slate-200 p-3.5">
+                    <div class="flex items-center justify-between font-mono text-[11px] text-slate-500 mb-1">
+                        <span>ENTREGABLES DIGITALES</span>
+                        <span class="inline-block w-2 h-2 rounded-full bg-sky-500"></span>
+                    </div>
+                    <p class="text-xs font-medium text-slate-800">Planos ISO/ASME, STEP, IGES, BOM y Memorias CAE.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA DE CONTENIDO DINÁMICO PRINCIPAL (FONDO BLANCO PURO) -->
+        <main class="flex-1 bg-white min-w-0">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10 bg-white">
+
+                <!-- ========================================================= -->
+                <!-- SECCIÓN 1: INICIO (Destacado Sin Fabricación + Carrusel)   -->
+                <!-- ========================================================= -->
+                <section id="view-inicio" class="view-section active space-y-10">
+                    
+                    <!-- Encabezado y Aviso Claro de Exclusividad Ingeniería/Diseño -->
+                    <div class="stagger-item stagger-1 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xs bg-tech-grid relative overflow-hidden">
+                        <div class="max-w-3xl relative z-10 bg-white/95 backdrop-blur-xs p-5 sm:p-8 rounded-2xl border border-slate-200/90">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-mono text-xs font-semibold uppercase tracking-wider mb-5">
+                                <i data-lucide="drafting-compass" class="w-4 h-4"></i>
+                                100% Ingeniería y Diseño — Sin Fabricación
+                            </div>
+
+                            <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
+                                Servicios especializados de <span class="text-sky-600">ingeniería y diseño</span>, sin fabricación.
+                            </h2>
+
+                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+                                Somos una oficina técnica dedicada <strong class="text-slate-900 font-semibold">exclusivamente al desarrollo intelectual de ingeniería mecánica, modelado CAD, diseño industrial y simulación CAE</strong>. 
+                                <span class="underline decoration-sky-500 decoration-2 underline-offset-4 text-slate-900 font-semibold">No realizamos fabricación, mecanizado ni manufactura física</span>: entregamos toda la arquitectura digital, planos normativos y cálculos listos para que usted produzca con el proveedor de su elección.
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button onclick="navigateTo('cad')" class="px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-xs transition flex items-center gap-2">
+                                    Explorar Ingeniería CAD
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="navigateTo('contacto')" class="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 font-semibold text-sm transition">
+                                    Solicitar Cotización Técnica
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARRUSEL PRINCIPAL INTERACTIVO -->
+                    <div class="stagger-item stagger-2 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <span class="font-mono text-xs font-semibold uppercase tracking-wider text-sky-600">CAPACIDADES TÉCNICAS</span>
+                                <h3 class="text-xl font-bold text-slate-900">Soluciones Digitales de Ingeniería y Diseño</h3>
+                            </div>
+                            <!-- Controles Siguiente / Anterior -->
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide('hero')" aria-label="Diapositiva anterior" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition shadow-2xs">
+                                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                                </button>
+                                <button onclick="nextSlide('hero')" aria-label="Siguiente diapositiva" class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition shadow-2xs">
+                                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Contenedor Principal del Carrusel Hero -->
+                        <div id="carousel-hero" data-carousel="hero" class="relative w-full h-[360px] sm:h-[440px] rounded-3xl overflow-hidden border border-slate-200 bg-white shadow-xs">
+                            
+                            <!-- Barra de progreso superior -->
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900/20 z-30">
+                                <div id="progress-hero" class="carousel-progress-bar h-full bg-sky-500"></div>
+                            </div>
+
+                            <!-- Slide 1 -->
+                            <div class="carousel-slide active">
+                                <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1400&q=80" 
+                                     onerror="this.src='https://placehold.co/1400x600/ffffff/0284c7?text=Planos+Tecnicos+CAD+ISO+ASME'"
+                                     alt="Planos técnicos CAD e ingeniería de detalle" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent flex items-end p-6 sm:p-10">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-sky-600 font-mono text-xs font-semibold uppercase tracking-wider mb-3">01 / Planos Técnicos</span>
+                                        <h4 class="text-2xl sm:text-3xl font-bold mb-2">Ingeniería de Detalle y Tolerancias GD&T</h4>
+                                        <p class="text-sm sm:text-base text-slate-200">Paquetes documentales completos bajo normativa internacional para manufactura externa sin ambigüedades.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&q=80" 
+                                     onerror="this.src='https://placehold.co/1400x600/ffffff/0284c7?text=Modelado+3D+Parametrico'"
+                                     alt="Modelado 3D paramétrico y ensamblajes mecánicos" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent flex items-end p-6 sm:p-10">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-sky-600 font-mono text-xs font-semibold uppercase tracking-wider mb-3">02 / Modelado 3D CAD</span>
+                                        <h4 class="text-2xl sm:text-3xl font-bold mb-2">Ensamblajes Paramétricos y Sistemas Mecánicos</h4>
+                                        <p class="text-sm sm:text-base text-slate-200">Desarrollo digital integral de maquinaria, mecanismos y componentes listos para licitación con talleres.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80" 
+                                     onerror="this.src='https://placehold.co/1400x600/ffffff/0284c7?text=Diseno+Industrial+y+Conceptual'"
+                                     alt="Bocetos y diseño industrial conceptual" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent flex items-end p-6 sm:p-10">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-sky-600 font-mono text-xs font-semibold uppercase tracking-wider mb-3">03 / Diseño Industrial</span>
+                                        <h4 class="text-2xl sm:text-3xl font-bold mb-2">Ergonomía, Estética Funcional y Superficies Clase A</h4>
+                                        <p class="text-sm sm:text-base text-slate-200">Conceptualización de producto centrada en el usuario y optimizada para procesos de moldeo o conformado.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 4 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80" 
+                                     onerror="this.src='https://placehold.co/1400x600/ffffff/0284c7?text=Simulacion+CAE+FEA+y+CFD'"
+                                     alt="Simulación computacional y análisis estructural CAE" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/35 to-transparent flex items-end p-6 sm:p-10">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-sky-600 font-mono text-xs font-semibold uppercase tracking-wider mb-3">04 / Simulación CAE</span>
+                                        <h4 class="text-2xl sm:text-3xl font-bold mb-2">Validación Estructural (FEA) y Fluidos (CFD)</h4>
+                                        <p class="text-sm sm:text-base text-slate-200">Verificamos resistencia mecánica y comportamiento térmico virtualmente antes de fabricar un solo prototipo.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Indicadores inferiores -->
+                            <div class="absolute bottom-5 right-6 z-20 flex items-center gap-2">
+                                <button onclick="goToSlide('hero', 0)" class="dot-hero w-8 h-2 rounded-full bg-white transition-all" aria-label="Slide 1"></button>
+                                <button onclick="goToSlide('hero', 1)" class="dot-hero w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide 2"></button>
+                                <button onclick="goToSlide('hero', 2)" class="dot-hero w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide 3"></button>
+                                <button onclick="goToSlide('hero', 3)" class="dot-hero w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide 4"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas Resumen de Capacidades con Acceso Rápido -->
+                    <div class="stagger-item stagger-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div onclick="navigateTo('cad')" class="cursor-pointer group bg-white border border-slate-200 rounded-2xl p-6 hover:border-sky-400 transition shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-[11px] font-semibold text-slate-400">ISO / ASME</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-sky-700 transition">Ingeniería CAD y Planos</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Modelado paramétrico 3D, planos de fabricación con tolerancias GD&T, despieces y listas de materiales (BOM) sin talleres propios.
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600">
+                                Ver división CAD <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+
+                        <div onclick="navigateTo('industrial')" class="cursor-pointer group bg-white border border-slate-200 rounded-2xl p-6 hover:border-sky-400 transition shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-[11px] font-semibold text-slate-400">DFM / UX</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-sky-700 transition">Diseño Industrial</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Conceptualización de producto, ergonomía, modelado de superficies avanzadas y visualización fotorrealista previa a manufactura.
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600">
+                                Ver diseño industrial <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+
+                        <div onclick="navigateTo('cae')" class="cursor-pointer group bg-white border border-slate-200 rounded-2xl p-6 hover:border-sky-400 transition shadow-2xs flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:bg-sky-600 group-hover:text-white transition">
+                                        <i data-lucide="activity" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-[11px] font-semibold text-slate-400">FEA / CFD</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-base mb-2 group-hover:text-sky-700 transition">Simulación y CAE</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                    Análisis por elementos finitos, dinámica de fluidos y optimización topológica para garantizar seguridad estructural antes de producir.
+                                </p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-600">
+                                Ver simulación CAE <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECCIÓN 2: INGENIERÍA CAD Y PLANOS (+ CARRUSEL PROPIO)    -->
+                <!-- ========================================================= -->
+                <section id="view-cad" class="view-section space-y-8">
+                    <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 01 // DOCUMENTACIÓN TÉCNICA</span>
+                            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Ingeniería CAD y Planos</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                                Desarrollo de modelos 3D paramétricos, planos de detalle bajo normas ISO/ASME, tolerancias geométricas (GD&T) y listas de materiales (BOM). <strong class="text-slate-900">Entregamos archivos digitales listos para manufactura externa (sin fabricación propia).</strong>
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">
+                            STEP • IGES • DWG • PDF
+                        </span>
+                    </div>
+
+                    <!-- Segundo Carrusel Interactivo: Ensambles Mecánicos y Planos -->
+                    <div class="stagger-item stagger-2 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-semibold text-slate-500 uppercase">Galería de Arquitectura CAD y Planos Normativos</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide('cad')" aria-label="Anterior CAD" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="nextSlide('cad')" aria-label="Siguiente CAD" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="carousel-cad" data-carousel="cad" class="relative w-full h-[320px] sm:h-[390px] rounded-3xl overflow-hidden border border-slate-200 bg-white">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900/20 z-30">
+                                <div id="progress-cad" class="carousel-progress-bar h-full bg-sky-500"></div>
+                            </div>
+
+                            <!-- Slide CAD 1 -->
+                            <div class="carousel-slide active">
+                                <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Ensambles+Mecanicos+Parametricos'"
+                                     alt="Ensambles mecánicos paramétricos en 3D" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Modelado Paramétrico</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Ensambles Mecánicos de Alta Complejidad</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Control total de relaciones cinemáticas, interferencias y selección de componentes normalizados.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide CAD 2 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Planos+de+Detalle+ISO+y+ASME'"
+                                     alt="Planos de ingeniería con acotación técnica" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Normativa ISO 1101 / ASME Y14.5</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Planos de Detalle y Tolerancias GD&T</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Especificación exacta de ajustes, rugosidades superficiales y referencias datum para terceros.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide CAD 3 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Arquitectura+de+Producto+y+BOM'"
+                                     alt="Arquitectura estructural y listas de materiales" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Ingeniería de Producto</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Estructura de Producto y Listas de Materiales (BOM)</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Desglose jerárquico de subconjuntos, pesos, materiales recomendados y códigos de compra.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="absolute bottom-5 right-6 z-20 flex items-center gap-2">
+                                <button onclick="goToSlide('cad', 0)" class="dot-cad w-8 h-2 rounded-full bg-white transition-all" aria-label="Slide CAD 1"></button>
+                                <button onclick="goToSlide('cad', 1)" class="dot-cad w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide CAD 2"></button>
+                                <button onclick="goToSlide('cad', 2)" class="dot-cad w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide CAD 3"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas de Entregables CAD -->
+                    <div class="stagger-item stagger-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                                <i data-lucide="cog" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Modelado 3D Paramétrico</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Creación de piezas y ensamblajes totalmente editables en SolidWorks, Inventor, Creo o NX con árbol de operaciones limpio y estructurado.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                                <i data-lucide="ruler" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Planos Normativos ISO / ASME</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Planos 2D de conjunto, explosivos y fabricación con acotación funcional GD&T para cotizar y producir en cualquier taller externo.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                                <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-slate-900">Listas BOM e Ingeniería Inversa</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Digitalización CAD de componentes existentes y estructuración de listas de materiales técnicas para gestión de compras.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECCIÓN 3: DISEÑO INDUSTRIAL (+ CARRUSEL PROPIO)          -->
+                <!-- ========================================================= -->
+                <section id="view-industrial" class="view-section space-y-8">
+                    <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 02 // ESTÉTICA FUNCIONAL Y ERGONOMÍA</span>
+                            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Diseño Industrial</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                                Conceptualización de productos centrados en el usuario, ergonomía, superficies avanzadas y renders fotorrealistas. <strong class="text-slate-900">Diseñamos la forma y función del producto sin fabricar prototipos físicos ni series comerciales.</strong>
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">
+                            SUPERFICIES G2/G3 • DFM
+                        </span>
+                    </div>
+
+                    <!-- Tercer Carrusel Interactivo: Diseño Conceptual y Producto -->
+                    <div class="stagger-item stagger-2 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-semibold text-slate-500 uppercase">Estudios de Forma, Ergonomía y Visualización Conceptual</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide('industrial')" aria-label="Anterior Diseño" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="nextSlide('industrial')" aria-label="Siguiente Diseño" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="carousel-industrial" data-carousel="industrial" class="relative w-full h-[320px] sm:h-[390px] rounded-3xl overflow-hidden border border-slate-200 bg-white">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900/20 z-30">
+                                <div id="progress-industrial" class="carousel-progress-bar h-full bg-sky-500"></div>
+                            </div>
+
+                            <!-- Slide Industrial 1 -->
+                            <div class="carousel-slide active">
+                                <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Bocetado+y+Diseno+Conceptual'"
+                                     alt="Bocetos y exploración formal de diseño industrial" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Fase 01 // Ideación</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Bocetado Conceptual y Arquitectura de Envolventes</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Definición del lenguaje visual, proporciones e integración armónica de componentes internos.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide Industrial 2 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Ergonomia+e+Interfaz+Usuario'"
+                                     alt="Estudios ergonómicos y usabilidad de producto" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Fase 02 // Factor Humano</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Ergonomía Física y Experiencia de Operación</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Optimización de agarres, ángulos de visión, accesibilidad de controles y seguridad del operador.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide Industrial 3 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Renders+Fotorrealistas+y+Superficies'"
+                                     alt="Visualización 3D fotorrealista y materiales" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Fase 03 // Visualización CMF</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Renders Fotorrealistas y Especificación CMF</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Imágenes de calidad fotográfica para presentaciones a inversores y catálogos antes de fabricar.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="absolute bottom-5 right-6 z-20 flex items-center gap-2">
+                                <button onclick="goToSlide('industrial', 0)" class="dot-industrial w-8 h-2 rounded-full bg-white transition-all" aria-label="Slide Diseño 1"></button>
+                                <button onclick="goToSlide('industrial', 1)" class="dot-industrial w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide Diseño 2"></button>
+                                <button onclick="goToSlide('industrial', 2)" class="dot-industrial w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide Diseño 3"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjetas de Proceso de Diseño Industrial -->
+                    <div class="stagger-item stagger-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <span class="font-mono text-xs font-bold text-sky-600">ETAPA 01</span>
+                            <h4 class="font-bold text-slate-900">Investigación y Concepto</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Análisis de requisitos funcionales, entorno de uso y generación de propuestas formales que diferencian su producto en el mercado.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <span class="font-mono text-xs font-bold text-sky-600">ETAPA 02</span>
+                            <h4 class="font-bold text-slate-900">Superficies Avanzadas y DFM</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Modelado de carcasas considerando ángulos de desmoldeo, espesores constantes y nervaduras para inyección plástica o chapa externa.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 space-y-3">
+                            <span class="font-mono text-xs font-bold text-sky-600">ETAPA 03</span>
+                            <h4 class="font-bold text-slate-900">Renders y Definición CMF</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Entrega de renders fotorrealistas y guía de Color, Material y Acabado (CMF) lista para validación comercial.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECCIÓN 4: SIMULACIÓN Y CAE (+ CARRUSEL Y MÉTRICAS)       -->
+                <!-- ========================================================= -->
+                <section id="view-cae" class="view-section space-y-8">
+                    <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                        <div>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 03 // VALIDACIÓN VIRTUAL</span>
+                            <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Simulación y Análisis (CAE)</h2>
+                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                                Validación numérica mediante Elementos Finitos (FEA), Dinámica de Fluidos Computacional (CFD) y optimización topológica para asegurar el desempeño antes de fabricar cualquier prototipo físico.
+                            </p>
+                        </div>
+                        <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 shrink-0">
+                            FEA • CFD • MODAL • TÉRMICO
+                        </span>
+                    </div>
+
+                    <!-- Cuarto Carrusel Interactivo: Simulaciones CAE -->
+                    <div class="stagger-item stagger-2 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="font-mono text-xs font-semibold text-slate-500 uppercase">Simulación Física Virtual y Optimización Estructural</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="prevSlide('cae')" aria-label="Anterior CAE" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="nextSlide('cae')" aria-label="Siguiente CAE" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:text-sky-600 hover:border-sky-300 transition">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="carousel-cae" data-carousel="cae" class="relative w-full h-[320px] sm:h-[390px] rounded-3xl overflow-hidden border border-slate-200 bg-white">
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900/20 z-30">
+                                <div id="progress-cae" class="carousel-progress-bar h-full bg-sky-500"></div>
+                            </div>
+
+                            <!-- Slide CAE 1 -->
+                            <div class="carousel-slide active">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Analisis+de+Elementos+Finitos+FEA'"
+                                     alt="Análisis por elementos finitos FEA y gráficas técnicas" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">FEA // Integridad Mecánica</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Análisis Estructural por Elementos Finitos</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Evaluación de tensiones de Von Mises, deformaciones, fatiga y factores de seguridad bajo carga real.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide CAE 2 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Dinamica+de+Fluidos+CFD'"
+                                     alt="Modelado matemático y dinámica de fluidos CFD" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">CFD // Flujos y Térmica</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Dinámica de Fluidos Computacional y Disipación</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Simulación de caídas de presión, ventilación de gabinetes y transferencia térmica conjugada.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide CAE 3 -->
+                            <div class="carousel-slide">
+                                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1300&q=80" 
+                                     onerror="this.src='https://placehold.co/1300x500/ffffff/0284c7?text=Optimizacion+Topologica'"
+                                     alt="Optimización topológica y reducción de masa" 
+                                     class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/30 to-transparent flex items-end p-6 sm:p-8">
+                                    <div class="slide-caption max-w-2xl text-white">
+                                        <span class="font-mono text-xs text-sky-400 font-semibold uppercase">Aligeramiento Inteligente</span>
+                                        <h3 class="text-xl sm:text-2xl font-bold mt-1">Optimización Topológica de Componentes</h3>
+                                        <p class="text-xs sm:text-sm text-slate-200 mt-1">Redistribución óptima de material para reducir peso y costo de materia prima manteniendo rigidez.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="absolute bottom-5 right-6 z-20 flex items-center gap-2">
+                                <button onclick="goToSlide('cae', 0)" class="dot-cae w-8 h-2 rounded-full bg-white transition-all" aria-label="Slide CAE 1"></button>
+                                <button onclick="goToSlide('cae', 1)" class="dot-cae w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide CAE 2"></button>
+                                <button onclick="goToSlide('cae', 2)" class="dot-cae w-2.5 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all" aria-label="Slide CAE 3"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Métricas Técnicas y Capacidades CAE -->
+                    <div class="stagger-item stagger-3 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+                            <span class="font-mono text-2xl font-extrabold text-sky-600 block">-35%</span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-1">Reducción de Iteraciones Físicas</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Detección temprana de fallos estructurales o térmicos en entorno 100% digital.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+                            <span class="font-mono text-2xl font-extrabold text-sky-600 block">100%</span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-1">Memorias de Cálculo Trazables</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Informes técnicos con condiciones de contorno, mallado, tensiones y factores de seguridad.</p>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6">
+                            <span class="font-mono text-2xl font-extrabold text-sky-600 block">-22%</span>
+                            <h4 class="font-bold text-slate-900 text-sm mt-1">Optimización de Masa</h4>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">Aligeramiento estructural mediante optimización topológica respetando restricciones de carga.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- SECCIÓN 5: CONTACTO                                       -->
+                <!-- ========================================================= -->
+                <section id="view-contacto" class="view-section space-y-8">
+                    <div class="stagger-item stagger-1 border-b border-slate-200 pb-6">
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">COTIZACIÓN DE PROYECTOS DIGITALES</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Contacto y Consultoría</h2>
+                        <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                            Solicite una cotización para su proyecto de ingeniería CAD, diseño industrial o simulación CAE. <strong class="text-slate-900">Recordatorio: nuestros entregables son exclusivamente archivos digitales, planos normativos y modelos 3D (sin manufactura física).</strong>
+                        </p>
+                    </div>
+
+                    <div class="stagger-item stagger-2 grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <!-- Formulario de Consulta -->
+                        <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-2xs">
+                            <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="nombre" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Nombre y Apellido *</label>
+                                        <input type="text" id="nombre" required placeholder="Ej. Ing. Laura Méndez" 
+                                               class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100 transition">
+                                    </div>
+                                    <div>
+                                        <label for="empresa" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Empresa / Organización</label>
+                                        <input type="text" id="empresa" placeholder="Nombre de su empresa" 
+                                               class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100 transition">
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="email" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Correo Corporativo *</label>
+                                        <input type="email" id="email" required placeholder="nombre@empresa.com" 
+                                               class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100 transition">
+                                    </div>
+                                    <div>
+                                        <label for="servicio" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Tipo de Servicio Digital *</label>
+                                        <select id="servicio" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100 transition">
+                                            <option value="Ingeniería CAD y Planos">Ingeniería CAD y Planos (ISO/ASME)</option>
+                                            <option value="Diseño Industrial">Diseño Industrial y Conceptual</option>
+                                            <option value="Simulación y CAE">Simulación y Análisis (FEA / CFD)</option>
+                                            <option value="Paquete Integral (CAD + Diseño + CAE)">Paquete Integral (CAD + Diseño + CAE)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="mensaje" class="block font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Descripción Técnica del Proyecto *</label>
+                                    <textarea id="mensaje" rows="4" required placeholder="Indique el alcance del diseño, formatos requeridos (STEP, DWG, nativos) o condiciones de carga para simulación..." 
+                                              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100 transition"></textarea>
+                                </div>
+
+                                <!-- Confirmación explícita de entregables digitales sin fabricación -->
+                                <div class="flex items-start gap-2.5 p-3.5 rounded-xl bg-white border border-sky-200">
+                                    <input type="checkbox" id="ack-no-mfg" required class="mt-1 rounded border-slate-300 text-sky-600 focus:ring-sky-600">
+                                    <label for="ack-no-mfg" class="text-xs text-slate-600 leading-relaxed">
+                                        Entiendo que los entregables de <strong class="text-slate-900">AINDUSTRIA</strong> consisten exclusivamente en archivos digitales, planos técnicos y modelos 3D, y que <strong class="text-slate-900">no se realiza fabricación ni manufactura física</strong>.
+                                    </label>
+                                </div>
+
+                                <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-xs transition flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    Solicitar Propuesta Técnica
+                                </button>
+                            </form>
+
+                            <!-- Mensaje de confirmación dinámico animado -->
+                            <div id="form-feedback" class="hidden mt-5 p-4 rounded-2xl bg-sky-50 border border-sky-200 text-slate-900 text-sm flex items-start gap-3 animate-[sectionEnter_0.4s_ease_forwards]">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-slate-900">Solicitud técnica registrada con éxito</p>
+                                    <p class="text-xs text-slate-600 mt-0.5">Nuestro equipo de ingeniería revisará los datos y le enviará una propuesta de entregables digitales (modelos 3D, planos y/o memorias CAE) en menos de 24 horas hábiles.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Información Directa y Acuerdos NDA -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
+                                <h3 class="font-bold text-slate-900 text-base">Oficina Técnica Digital</h3>
+                                <div class="space-y-3 text-sm">
+                                    <div class="flex items-center gap-3 text-slate-600">
+                                        <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="mail" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="font-mono text-[10px] text-slate-400 uppercase block">Correo de Ingeniería</span>
+                                            <span class="font-medium text-slate-900">ingenieria@aindustria.cl</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3 text-slate-600">
+                                        <div class="w-9 h-9 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                                            <i data-lucide="globe" class="w-4 h-4"></i>
+                                        </div>
+                                        <div>
+                                            <span class="font-mono text-[10px] text-slate-400 uppercase block">Cobertura</span>
+                                            <span class="font-medium text-slate-900">Consultoría remota internacional con entrega en la nube</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-white border border-slate-200 rounded-3xl p-6 space-y-3">
+                                <div class="flex items-center gap-2 text-sky-700 font-bold text-sm">
+                                    <i data-lucide="lock" class="w-4 h-4"></i>
+                                    <span>Confidencialidad (NDA) y Propiedad Intelectual</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Sus ideas y especificaciones están protegidas bajo acuerdo NDA desde el primer contacto. Al finalizar, usted recibe el 100% de los archivos nativos editables y planos para fabricar libremente con cualquier proveedor.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pie de Página Global Minimalista -->
+                <footer class="mt-16 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>© 2026 <strong class="text-slate-800">AINDUSTRIA Ingeniería y Diseño</strong>. Todos los derechos reservados.</p>
+                    <p class="font-mono text-[11px] font-medium text-slate-600">100% INGENIERÍA Y DISEÑO DIGITAL</p>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        /* ==============================================================
+           1. NAVEGACIÓN DINÁMICA TIPO SPA (CON ANIMACIONES ESCALONADAS)
+           ============================================================== */
+        function navigateTo(routeId) {
+            const sections = document.querySelectorAll('.view-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const targetSection = document.getElementById(`view-${routeId}`);
+            if (targetSection) {
+                // Reiniciar animación forzando reflow para que el stagger siempre se ejecute
+                void targetSection.offsetWidth;
+                targetSection.classList.add('active');
+            }
+
+            // Actualizar estado activo en los botones del menú lateral
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                const isTarget = item.getAttribute('data-route') === routeId;
+                if (isTarget) {
+                    item.classList.add('bg-sky-50', 'text-sky-700', 'font-semibold', 'border-sky-200');
+                    item.classList.remove('text-slate-600', 'font-medium', 'border-transparent');
+                } else {
+                    item.classList.remove('bg-sky-50', 'text-sky-700', 'font-semibold', 'border-sky-200');
+                    item.classList.add('text-slate-600', 'font-medium', 'border-transparent');
+                }
+            });
+
+            // Cerrar menú móvil automáticamente tras seleccionar una opción
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            if (window.innerWidth < 1024 && !sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ==============================================================
+           2. CONTROL DEL MENÚ LATERAL COLAPSABLE (MÓVIL Y ESCRITORIO)
+           ============================================================== */
+        let isDesktopCollapsed = false;
+
+        function toggleDesktopSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const collapseIcon = document.getElementById('collapse-icon');
+            isDesktopCollapsed = !isDesktopCollapsed;
+
+            if (isDesktopCollapsed) {
+                sidebar.classList.remove('w-72');
+                sidebar.classList.add('w-20', 'sidebar-collapsed');
+                collapseIcon.setAttribute('data-lucide', 'panel-left-open');
+            } else {
+                sidebar.classList.remove('w-20', 'sidebar-collapsed');
+                sidebar.classList.add('w-72');
+                collapseIcon.setAttribute('data-lucide', 'panel-left-close');
+            }
+            lucide.createIcons();
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+            const isClosed = sidebar.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        /* ==============================================================
+           3. MOTOR MULTI-CARRUSEL CON AUTOPLAY, PROGRESO Y SWIPE TÁCTIL
+           ============================================================== */
+        const carouselState = {
+            hero: { current: 0, progress: 0, paused: false, duration: 5500 },
+            cad: { current: 0, progress: 0, paused: false, duration: 5000 },
+            industrial: { current: 0, progress: 0, paused: false, duration: 5000 },
+            cae: { current: 0, progress: 0, paused: false, duration: 5000 }
+        };
+
+        function updateCarouselUI(name) {
+            const container = document.getElementById(`carousel-${name}`);
+            if (!container) return;
+
+            const slides = container.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll(`.dot-${name}`);
+            const state = carouselState[name];
+
+            slides.forEach((slide, idx) => {
+                slide.classList.toggle('active', idx === state.current);
+            });
+
+            dots.forEach((dot, idx) => {
+                if (idx === state.current) {
+                    dot.classList.remove('w-2.5', 'bg-white/50');
+                    dot.classList.add('w-8', 'bg-white');
+                } else {
+                    dot.classList.remove('w-8', 'bg-white');
+                    dot.classList.add('w-2.5', 'bg-white/50');
+                }
+            });
+
+            state.progress = 0;
+            const bar = document.getElementById(`progress-${name}`);
+            if (bar) bar.style.width = '0%';
+        }
+
+        function nextSlide(name) {
+            const container = document.getElementById(`carousel-${name}`);
+            if (!container) return;
+            const total = container.querySelectorAll('.carousel-slide').length;
+            carouselState[name].current = (carouselState[name].current + 1) % total;
+            updateCarouselUI(name);
+        }
+
+        function prevSlide(name) {
+            const container = document.getElementById(`carousel-${name}`);
+            if (!container) return;
+            const total = container.querySelectorAll('.carousel-slide').length;
+            carouselState[name].current = (carouselState[name].current - 1 + total) % total;
+            updateCarouselUI(name);
+        }
+
+        function goToSlide(name, index) {
+            carouselState[name].current = index;
+            updateCarouselUI(name);
+        }
+
+        function initAllCarousels() {
+            Object.keys(carouselState).forEach(name => {
+                const container = document.getElementById(`carousel-${name}`);
+                if (!container) return;
+
+                // Pausar al pasar el cursor
+                container.addEventListener('mouseenter', () => {
+                    carouselState[name].paused = true;
+                });
+                container.addEventListener('mouseleave', () => {
+                    carouselState[name].paused = false;
+                });
+
+                // Soporte táctil swipe
+                let startX = 0;
+                container.addEventListener('touchstart', e => {
+                    startX = e.changedTouches[0].screenX;
+                    carouselState[name].paused = true;
+                }, { passive: true });
+
+                container.addEventListener('touchend', e => {
+                    const endX = e.changedTouches[0].screenX;
+                    if (startX - endX > 45) nextSlide(name);
+                    if (endX - startX > 45) prevSlide(name);
+                    carouselState[name].paused = false;
+                }, { passive: true });
+            });
+
+            // Bucle de actualización de progreso fluido cada 100ms
+            setInterval(() => {
+                Object.keys(carouselState).forEach(name => {
+                    const container = document.getElementById(`carousel-${name}`);
+                    if (!container) return;
+
+                    // Solo avanzar si su vista padre está visible en pantalla
+                    const parentView = container.closest('.view-section');
+                    if (!parentView || !parentView.classList.contains('active')) return;
+
+                    const state = carouselState[name];
+                    if (state.paused) return;
+
+                    state.progress += 100;
+                    const pct = Math.min((state.progress / state.duration) * 100, 100);
+                    const bar = document.getElementById(`progress-${name}`);
+                    if (bar) bar.style.width = `${pct}%`;
+
+                    if (state.progress >= state.duration) {
+                        nextSlide(name);
+                    }
+                });
+            }, 100);
+        }
+
+        /* ==============================================================
+           4. MANEJO DEL FORMULARIO DE CONTACTO (SIN ALERT)
+           ============================================================== */
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = document.getElementById('contact-form');
+            const feedback = document.getElementById('form-feedback');
+
+            feedback.classList.remove('hidden');
+            form.reset();
+
+            setTimeout(() => {
+                feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
+        // Inicializar iconos y carruseles al cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initAllCarousels();
+        });
+    </script>
+</body>
+</html>
