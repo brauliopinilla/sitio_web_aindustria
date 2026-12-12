@@ -56,10 +56,10 @@
 
         /* Contenedor del menú lateral */
 		.sidebar {
-		  width: 72px;
+		  width: 62px;
 		  height: 100vh;
 		  background-color: #FFFFFF;
-		  padding: 20px 12px;
+		  padding: 10px 12px;
 		  overflow: hidden;
 		  /* Entrada suave al expandir el menú */
 		  transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
@@ -67,7 +67,7 @@
 
 		/* Expansión al pasar el mouse por el lateral */
 		.sidebar:hover {
-		  width: 250px;
+		  width: 280px;
 		  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.4);
 		}
 
@@ -108,6 +108,15 @@
 		  background-color: #334155;
 		  color: #38bdf8;
 		  animation: pulsoLateral 1.2s ease-in-out infinite;
+		}
+		
+		@keyframes pulsoLateral {
+		  0%, 100% {
+			transform: translateX(0);
+		  }
+		  50% {
+			transform: translateX(6px);
+		  }
 		}
 
         /* Animaciones de transición de vistas SPA */
@@ -314,28 +323,38 @@
 				<aside class="sidebar">
 					<ul>
 					  <li>
-						<a href="#">
-						  <!-- <span class="icono">🏠</span> -->
-						  <i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i>
+						<a href="#" onclick="navigateTo('inicio')">
+						  <span class="icono">🏠</span>
+						  <!-- <i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i> -->
 						  <span class="texto">Inicio</span>
+						  <!-- <button onclick="navigateTo('inicio')" data-route="inicio" class="nav-item active-nav w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 bg-sky-50 text-sky-700 border border-sky-200">
+							<i data-lucide="layout-grid" class="w-5 h-5 shrink-0"></i>
+							<span class="nav-text">&nbsp&nbsp&nbsp Inicio</span>
+						</button> -->
 						</a>
 					  </li>
 					  <li>
-						<a href="#">
+						<a href="#" onclick="navigateTo('cad')">
 						  <span class="icono">📁</span>
-						  <span class="texto">Proyectos</span>
+						  <span class="texto">Ingeniería CAD y Planos</span>
 						</a>
 					  </li>
 					  <li>
-						<a href="#">
+						<a href="#" onclick="navigateTo('industrial')">
 						  <span class="icono">📊</span>
-						  <span class="texto">Estadísticas</span>
+						  <span class="texto">Diseño Industrial</span>
 						</a>
 					  </li>
 					  <li>
-						<a href="#">
+						<a href="#" onclick="navigateTo('cae')">
 						  <span class="icono">⚙️</span>
-						  <span class="texto">Ajustes</span>
+						  <span class="texto">Simulación y CAE</span>
+						</a>
+					  </li>
+					  <li>
+						<a href="#" onclick="navigateTo('contacto')">
+						  <span class="icono">&#9993;</span>
+						  <span class="texto">Contacto</span>
 						</a>
 					  </li>
 					</ul>
