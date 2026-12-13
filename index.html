@@ -39,8 +39,8 @@
 
     <style>
         /* Estilos base y fondo blanco puro obligado */
-        html, body {
-            background-color: #FFFFFF;
+         main, body {
+            background-color: #B8DAFF;
             color: #0F172A;
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             overflow-x: hidden;
@@ -50,15 +50,15 @@
         /* Transición suave para el menú lateral */
         #sidebar {
             transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            background-color: #FFFFFF;
+            background-color: #B8DAFF;
         }				
 	
 
         /* Contenedor del menú lateral */
 		.sidebar {
-		  width: 62px;
+		  width: 48px;
 		  height: 100vh;
-		  background-color: #FFFFFF;
+		  background-color: #B8DAFF;
 		  padding: 10px 12px;
 		  overflow: hidden;
 		  /* Entrada suave al expandir el menú */
@@ -83,7 +83,7 @@
 		  align-items: center;
 		  gap: 16px;
 		  padding: 12px 14px;
-		  color: #cbd5e1;
+		  color: #003975;
 		  text-decoration: none;
 		  border-radius: 10px;
 		  white-space: nowrap;
@@ -93,13 +93,13 @@
 		
 		/* Texto oculto que entra suavemente al abrir el menú */
 		.texto {
-		  opacity: 0;
+		  opacity: 1;
 		  transform: translateX(-10px);
 		  transition: opacity 0.3s ease 0.08s, transform 0.3s ease 0.08s;
 		}
 		
 		.sidebar:hover .texto {
-		  opacity: 1;
+		  opacity: 2;
 		  transform: translateX(0);
 		}
 
@@ -209,7 +209,7 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FFFFFF;
+            background: #A2F4FD;
         }
         ::-webkit-scrollbar-thumb {
             background: #CBD5E1;
@@ -229,8 +229,8 @@
 		}
     </style>
 </head>
-<body class="bg-white text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
-
+<!-- <body class="bg-white text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900"> -->
+<body>
     <!-- Overlay oscuro para menú móvil -->
     <div id="mobile-overlay" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity"></div>
 
@@ -245,9 +245,9 @@
                 <span class="font-mono text-[10px] font-semibold uppercase tracking-widest text-sky-600">Ing. & Diseño</span>
             </div>
         </div>
-        <!-- <button onclick="toggleMobileSidebar()" aria-label="Abrir menú" class="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95 transition">
+         <button onclick="toggleMobileSidebar()" aria-label="Abrir menú" class="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-95 transition">
             <i data-lucide="menu" class="w-5 h-5"></i>
-        </button> -->
+        </button>
     </header>
 
     <!-- Contenedor Principal Flex -->
@@ -265,7 +265,7 @@
                         </div> -->
                         <div class="brand-text transition-all duration-200">
                             <!--<h1 class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">AINDUSTRIA</h1>-->
-							<a href="#"> <img src ="logo.jpeg" style="margin-top: 10px;width:228px;height:240px" onclick="navigateTo('inicio')"> </a>
+							<a href="#"> <img src ="logo.jpeg" style="margin-top: 10px;width:228px;height:240px;border-radius: 12px;" onclick="navigateTo('inicio')"> </a>
                             <!-- <p class="font-mono text-[10px] font-semibold text-sky-600 tracking-wider uppercase mt-1">Ing. & Diseño Puro</p> -->
                         </div>
                     </div>
@@ -376,8 +376,8 @@
         </aside>
 
         <!-- ÁREA DE CONTENIDO DINÁMICO PRINCIPAL (FONDO BLANCO PURO) -->
-        <main class="flex-1 bg-white min-w-0">
-            <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10 bg-white">
+        <main class="flex-1 bg-blue min-w-0">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10 bg-blue">
 
                 <!-- ========================================================= -->
                 <!-- SECCIÓN 1: INICIO (Destacado Sin Fabricación + Carrusel)   -->
