@@ -39,13 +39,34 @@
 
     <style>
         /* Estilos base y fondo blanco puro obligado */
-         main, body {
+          body {
             background-color: #B8DAFF;
             color: #0F172A;
             font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
             overflow-x: hidden;
             scroll-behavior: smooth;
+			min-height: 100vh;
+			margin: 0;
         }
+		
+		body::before {
+		  content: "";
+		  position: fixed;
+		  inset: 0;
+		  background-image: url("logo.jpeg");
+		  background-repeat: no-repeat; /* usa 'repeat' si quieres mosaico */
+		  background-position: center;
+		  background-size: 1400px auto; /* o 'cover' si llena toda la vista */
+		  opacity: 0.12;
+		  pointer-events: none;
+		  z-index: 0;
+		}
+
+		.contenido {
+		  position: relative;
+		  z-index: 1;
+		  padding: 2rem;
+		}
 
         /* Transición suave para el menú lateral */
         #sidebar {
@@ -265,7 +286,7 @@
                         </div> -->
                         <div class="brand-text transition-all duration-200">
                             <!--<h1 class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">AINDUSTRIA</h1>-->
-							<a href="#"> <img src ="logo.jpeg" style="margin-top: 10px;width:228px;height:240px;border-radius: 12px;" onclick="navigateTo('inicio')"> </a>
+							<a href="#"> <img src ="logo.jpeg" style="margin-top:10px; width:256px; height:270px; border-radius:12px;" onclick="navigateTo('inicio')"> </a>
                             <!-- <p class="font-mono text-[10px] font-semibold text-sky-600 tracking-wider uppercase mt-1">Ing. & Diseño Puro</p> -->
                         </div>
                     </div>
@@ -376,13 +397,13 @@
         </aside>
 
         <!-- ÁREA DE CONTENIDO DINÁMICO PRINCIPAL (FONDO BLANCO PURO) -->
-        <main class="flex-1 bg-blue min-w-0">
-            <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10 bg-blue">
+        <main class="contenido">
+            <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-12 py-8 lg:py-10 bg-blue" style="background-color: transparent;">
 
                 <!-- ========================================================= -->
                 <!-- SECCIÓN 1: INICIO (Destacado Sin Fabricación + Carrusel)   -->
                 <!-- ========================================================= -->
-                <section id="view-inicio" class="view-section active space-y-10">
+                <section id="view-inicio" class="view-section active space-y-10" style="background-color: transparent;">
                     
                     <!-- Encabezado y Aviso Claro de Exclusividad Ingeniería/Diseño -->
                     <div class="stagger-item stagger-1 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xs bg-tech-grid relative overflow-hidden">
