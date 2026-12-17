@@ -56,8 +56,8 @@
 		  background-image: url("logo.jpeg");
 		  background-repeat: no-repeat; /* usa 'repeat' si quieres mosaico */
 		  background-position: center;
-		  background-size: 1400px auto; /* o 'cover' si llena toda la vista */
-		  opacity: 0.12;
+		  background-size: 1300px auto; /* o 'cover' si llena toda la vista */
+		  opacity: 0.50;
 		  pointer-events: none;
 		  z-index: 0;
 		}
@@ -248,6 +248,25 @@
 			animation: none;
 		  }
 		}
+		
+		.mover_arriba_abajo {		  
+		  animation: flotar 2s ease-in-out infinite;
+		}
+		
+		.mover_arriba_abajo:hover {
+		  background: #B8DAFF;
+		  transform: scale(1);
+		  animation-play-state: paused;
+		}
+
+		@keyframes flotar {
+		  0%, 100% {
+			transform: translateY(-10);
+		  }
+		  50% {
+			transform: translateY(26px);
+		  }
+		}
     </style>
 </head>
 <!-- <body class="bg-white text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900"> -->
@@ -272,7 +291,7 @@
     </header>
 
     <!-- Contenedor Principal Flex -->
-    <div class="flex min-h-screen bg-white">
+    <div class="flex min-h-screen bg-lightblue">
 
         <!-- MENÚ LATERAL DINÁMICO (SIDEBAR) -->
         <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 shadow-xl lg:shadow-none">
@@ -284,7 +303,8 @@
                         <!-- <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
                             <i data-lucide="compass" class="w-5 h-5"></i>
                         </div> -->
-                        <div class="brand-text transition-all duration-200">
+                        <!-- <div class="brand-text transition-all duration-500"> -->
+						<div class="mover_arriba_abajo">
                             <!--<h1 class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">AINDUSTRIA</h1>-->
 							<a href="#"> <img src ="logo.jpeg" style="margin-top:10px; width:256px; height:270px; border-radius:12px;" onclick="navigateTo('inicio')"> </a>
                             <!-- <p class="font-mono text-[10px] font-semibold text-sky-600 tracking-wider uppercase mt-1">Ing. & Diseño Puro</p> -->
@@ -406,18 +426,18 @@
                 <section id="view-inicio" class="view-section active space-y-10" style="background-color: transparent;">
                     
                     <!-- Encabezado y Aviso Claro de Exclusividad Ingeniería/Diseño -->
-                    <div class="stagger-item stagger-1 bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xs bg-tech-grid relative overflow-hidden">
-                        <div class="max-w-3xl relative z-10 bg-white/95 backdrop-blur-xs p-5 sm:p-8 rounded-2xl border border-slate-200/90">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 font-mono text-xs font-semibold uppercase tracking-wider mb-5">
+                    <div class="stagger-item stagger-1 bg-lightblue border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-2xs bg-tech-grid relative overflow-hidden">
+                        <div class="max-w-3xl relative z-10 bg-lightblue/95 backdrop-blur-xs p-5 sm:p-8 rounded-2xl border border-slate-200/90">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-mono text-xs font-semibold uppercase tracking-wider mb-5">
                                 <i data-lucide="drafting-compass" class="w-4 h-4"></i>
                                 100% Ingeniería y Diseño — Sin Fabricación
                             </div>
 
                             <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-5">
-                                Servicios especializados de <span class="text-sky-600">ingeniería y diseño</span>, sin fabricación.
+                                Servicios especializados de <span class="text-sky-800">ingeniería y diseño</span>, sin fabricación.
                             </h2>
 
-                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+                            <p class="text-base sm:text-lg text-slate-800 leading-relaxed mb-6">
                                 Somos una oficina técnica dedicada <strong class="text-slate-900 font-semibold">exclusivamente al desarrollo intelectual de ingeniería mecánica, modelado CAD, diseño industrial y simulación CAE</strong>. 
                                 <span class="underline decoration-sky-500 decoration-2 underline-offset-4 text-slate-900 font-semibold">No realizamos fabricación, mecanizado ni manufactura física</span>: entregamos toda la arquitectura digital, planos normativos y cálculos listos para que usted produzca con el proveedor de su elección.
                             </p>
@@ -594,9 +614,9 @@
                 <section id="view-cad" class="view-section space-y-8">
                     <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div>
-                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 01 // DOCUMENTACIÓN TÉCNICA</span>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-800">DIVISIÓN 01 // DOCUMENTACIÓN TÉCNICA</span>
                             <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Ingeniería CAD y Planos</h2>
-                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                            <p class="text-slate-800 mt-2 max-w-3xl text-base leading-relaxed">
                                 Desarrollo de modelos 3D paramétricos, planos de detalle bajo normas ISO/ASME, tolerancias geométricas (GD&T) y listas de materiales (BOM). <strong class="text-slate-900">Entregamos archivos digitales listos para manufactura externa (sin fabricación propia).</strong>
                             </p>
                         </div>
@@ -717,9 +737,9 @@
                 <section id="view-industrial" class="view-section space-y-8">
                     <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div>
-                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 02 // ESTÉTICA FUNCIONAL Y ERGONOMÍA</span>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-800">DIVISIÓN 02 // ESTÉTICA FUNCIONAL Y ERGONOMÍA</span>
                             <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Diseño Industrial</h2>
-                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                            <p class="text-slate-800 mt-2 max-w-3xl text-base leading-relaxed">
                                 Conceptualización de productos centrados en el usuario, ergonomía, superficies avanzadas y renders fotorrealistas. <strong class="text-slate-900">Diseñamos la forma y función del producto sin fabricar prototipos físicos ni series comerciales.</strong>
                             </p>
                         </div>
@@ -834,9 +854,9 @@
                 <section id="view-cae" class="view-section space-y-8">
                     <div class="stagger-item stagger-1 border-b border-slate-200 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                         <div>
-                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">DIVISIÓN 03 // VALIDACIÓN VIRTUAL</span>
+                            <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-800">DIVISIÓN 03 // VALIDACIÓN VIRTUAL</span>
                             <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Simulación y Análisis (CAE)</h2>
-                            <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                            <p class="text-slate-800 mt-2 max-w-3xl text-base leading-relaxed">
                                 Validación numérica mediante Elementos Finitos (FEA), Dinámica de Fluidos Computacional (CFD) y optimización topológica para asegurar el desempeño antes de fabricar cualquier prototipo físico.
                             </p>
                         </div>
@@ -942,9 +962,9 @@
                 <!-- ========================================================= -->
                 <section id="view-contacto" class="view-section space-y-8">
                     <div class="stagger-item stagger-1 border-b border-slate-200 pb-6">
-                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-600">COTIZACIÓN DE PROYECTOS DIGITALES</span>
+                        <span class="font-mono text-xs font-bold uppercase tracking-widest text-sky-800">COTIZACIÓN DE PROYECTOS DIGITALES</span>
                         <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Contacto y Consultoría</h2>
-                        <p class="text-slate-600 mt-2 max-w-3xl text-base leading-relaxed">
+                        <p class="text-slate-800 mt-2 max-w-3xl text-base leading-relaxed">
                             Solicite una cotización para su proyecto de ingeniería CAD, diseño industrial o simulación CAE. <strong class="text-slate-900">Recordatorio: nuestros entregables son exclusivamente archivos digitales, planos normativos y modelos 3D (sin manufactura física).</strong>
                         </p>
                     </div>
@@ -1024,7 +1044,7 @@
                                         </div>
                                         <div>
                                             <span class="font-mono text-[10px] text-slate-400 uppercase block">Correo de Ingeniería</span>
-                                            <span class="font-medium text-slate-900">ingenieria@aindustria.cl</span>
+                                            <span class="font-medium text-slate-900">rcampos@aindustria.cl</span>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-3 text-slate-600">
